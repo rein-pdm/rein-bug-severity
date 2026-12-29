@@ -1,0 +1,19 @@
+import { PlainLine } from "./plain_line.schema";
+
+/**
+ * What the bug is, from the subject.
+ */
+export default interface Bug {
+  /** Could you read the subject? False when it does not open. */
+  read: boolean;
+  /** Is there wrong behaviour? Answer no only for wording, logs or looks
+   * with nothing that behaves wrong. */
+  wrong: boolean;
+  /** Is there an easy workaround? */
+  workaround: boolean;
+  /** Does it happen only in a narrow case? */
+  narrow: boolean;
+  /** The bug in one line, with no secrets and no double quote. When `read` is
+   * false, why the subject did not open. */
+  summary: PlainLine;
+}

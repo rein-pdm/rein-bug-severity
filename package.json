@@ -1,0 +1,24 @@
+{
+  "name": "bug-severity",
+  "version": "0.1.0",
+  "description": "Classify the severity of one bug: patch, minor, major or critical, picked in code.",
+  "license": "MIT",
+  "private": true,
+  "repository": "github:rein-pdm/rein-bug-severity",
+  "keywords": [
+    "rein",
+    "rein-program",
+    "github",
+    "bug"
+  ],
+  "files": [
+    "**/*.rein",
+    "**/*.schema.json",
+    "scripts/",
+    "README.md",
+    "rein.json"
+  ],
+  "engines": {
+    "rein": "^0.1.39"
+  }
+}

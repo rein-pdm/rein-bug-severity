@@ -1,0 +1,14 @@
+import { PlainLine } from "./facts/plain_line.schema";
+
+interface Input {
+  /** Why the subject did not open. */
+  why: PlainLine;
+}
+
+/**
+ * The answer when the subject cannot be read. Nothing was checked, so it is
+ * not critical, and it is not put down as small either: major.
+ */
+export default function notRead({ why }: Input) {
+  return `{"severity": "major", "evidence": "not checked: ${why}"}`;
+}

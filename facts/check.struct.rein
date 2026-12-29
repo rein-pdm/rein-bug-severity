@@ -1,0 +1,23 @@
+import { PlainLine } from "./plain_line.schema";
+
+/**
+ * Is the bug live in production, or does it block the software factory?
+ */
+export default interface Check {
+  /** Does the deployed production system show the bug now? */
+  production: boolean;
+  /** Does the bug block the software factory now: a pull request that cannot
+   * move, a repeated run or loop that wastes runs, or a broken installed
+   * program? */
+  factory: boolean;
+  /** Did you run a command in this step whose output shows each yes above?
+   * False for a guess, the subject text alone, or a check that could not
+   * run. */
+  ran: boolean;
+  /** The command that you ran, with no secrets and with single quotes only.
+   * `-` when none. */
+  command: PlainLine;
+  /** The output line that shows the answer, with no secrets and each double
+   * quote as a single quote. `-` when none. */
+  output: PlainLine;
+}

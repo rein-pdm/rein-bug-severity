@@ -1,0 +1,6 @@
+{
+  "title": "PlainLine",
+  "description": "One line of at most 200 characters with no double quote and no backslash, so it fits in a JSON string as it is. `-` for none.",
+  "type": "string",
+  "pattern": "^[^\"\\\\\\n\\r\\t]{1,200}$"
+}
