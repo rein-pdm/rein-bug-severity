@@ -27,12 +27,20 @@ Give it the repository and the subject (a pull request link, an issue link or a 
 
 ## Use
 
-From a program:
+From a program, give the result a type. Rein then asks the agent for `r`, and `r.severity` works in a condition:
 
 ```ts
 import { main as bug_severity } from "bug-severity";
 
-const r = await bug_severity(repo=repo, subject=subject);
+interface Severity {
+  /** The severity it answered. */
+  severity: "patch" | "minor" | "major" | "critical";
+  /** Its evidence, copied. */
+  evidence: string;
+}
+
+/** The severity of the bug. */
+const r: Severity = await bug_severity(repo=repo, subject=subject);
 ```
 
 From a shell:
