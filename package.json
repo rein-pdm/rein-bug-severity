@@ -2,7 +2,7 @@
   "name": "bug-severity",
   "version": "0.1.0",
   "description": "Classify the severity of one bug: patch, minor, major or critical, picked in code.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "repository": "github:rein-pdm/rein-bug-severity",
   "keywords": [

@@ -58,3 +58,7 @@ sh scripts/test.sh
 ```
 
 `.githooks/pre-push` runs the same checks.
+
+## License
+
+[PolyForm Shield 1.0.0](LICENSE).
