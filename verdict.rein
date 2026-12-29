@@ -1,0 +1,54 @@
+import { PlainLine } from "./facts/plain_line.schema";
+
+interface Input {
+  /** Bug.wrong. */
+  wrong: boolean;
+  /** Check.production. */
+  production: boolean;
+  /** Check.factory. */
+  factory: boolean;
+  /** Check.ran. */
+  ran: boolean;
+  /** Bug.workaround. */
+  workaround: boolean;
+  /** Bug.narrow. */
+  narrow: boolean;
+  /** Bug.summary. */
+  summary: PlainLine;
+  /** Check.command. */
+  command: PlainLine;
+  /** Check.output. */
+  output: PlainLine;
+}
+
+/**
+ * Pick the severity from the facts. The first fact that fits decides.
+ */
+export default function verdict({
+  wrong, production, factory, ran, workaround, narrow, summary, command,
+  output,
+}: Input) {
+  if (!wrong) {
+    return `{"severity": "patch", "evidence": "${summary}"}`;
+  }
+
+  if (production && ran) {
+    return `{"severity": "critical", "evidence":
+      "production: ${summary}; ran: ${command}; output: ${output}"}`;
+  }
+
+  if (factory && ran) {
+    return `{"severity": "critical", "evidence":
+      "factory: ${summary}; ran: ${command}; output: ${output}"}`;
+  }
+
+  if (workaround) {
+    return `{"severity": "minor", "evidence": "${summary}"}`;
+  }
+
+  if (narrow) {
+    return `{"severity": "minor", "evidence": "${summary}"}`;
+  }
+
+  return `{"severity": "major", "evidence": "${summary}"}`;
+}
