@@ -1,6 +1,6 @@
 {
   "name": "bug-severity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Classify the severity of one bug: patch, minor, major or critical, picked in code.",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,

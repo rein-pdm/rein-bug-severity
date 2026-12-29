@@ -5,7 +5,7 @@ A [Rein](https://github.com/tupe12334/rein) program. It answers one question: ho
 ## Install
 
 ```sh
-rein install -g github:rein-pdm/rein-bug-severity#v0.1.0
+rein install -g github:rein-pdm/rein-bug-severity#v0.1.1
 ```
 
 ## Answer
